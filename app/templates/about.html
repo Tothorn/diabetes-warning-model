@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}关于 · 糖尿病预警演示系统{% endblock %}
+{% block content %}
+<h3>关于本系统</h3>
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <h5>研究边界</h5>
+  <p>本研究为<strong>横断面糖尿病风险筛查</strong>模型：利用同一时点可获得的人口学、健康行为、体格与实验室指标，
+  对个体当前是否可能存在糖尿病（依据自报、服药、HbA1c、空腹血糖等多组件参考标准判定）进行风险分层。
+  模型目标是<strong>辅助筛查与风险排序</strong>，而非替代临床诊断。</p>
+  <ul>
+    <li>参考标签为多组件复合判定：自报糖尿病 OR 正在接受治疗 OR HbA1c ≥ 6.5% OR（空腹且血糖 ≥ 126 mg/dl）。</li>
+    <li>为避免信息泄漏，标签相关变量（如 da007_3_、da014s1..s4、newhba1c、newglu 等）已被明确排除在特征之外。</li>
+    <li>队列为 CHARLS 2011 全国样本，合并四个模块后得到分析样本。</li>
+  </ul>
+</div></div>
+
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <h5>免责声明</h5>
+  <div class="alert alert-danger mb-0">
+    本系统为课程设计演示，输出结果<strong>仅供教学与研究参考，不构成任何医疗建议，不替代临床确诊</strong>。
+    模型预测概率不代表个体真实患病状态，筛查阳性者请及时就医并进行规范检查。
+  </div>
+</div></div>
+
+<div class="card shadow-sm mb-3"><div class="card-body">
+  <h5>数据来源</h5>
+  <p>中国健康与养老追踪调查（China Health and Retirement Longitudinal Study, <strong>CHARLS</strong>）2011 年基线数据，
+  含 demographic / health / biomarker / blood 四个模块。</p>
+</div></div>
+
+<div class="card shadow-sm"><div class="card-body">
+  <h5>技术栈</h5>
+  <ul class="mb-0">
+    <li>数据处理：Python · pandas · numpy</li>
+    <li>建模：scikit-learn（LogisticRegression / RandomForest / HistGradientBoosting）</li>
+    <li>评估与解释：ROC / PR / 校准 / DCA · SHAP · statsmodels</li>
+    <li>Web 演示：Flask + SQLAlchemy + SQLite + Bootstrap 5</li>
+  </ul>
+</div></div>
+{% endblock %}

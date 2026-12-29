@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}首页 · 糖尿病预警演示系统{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm hero">
+  <h1 class="display-6 fw-bold text-primary">《基于多源数据融合的糖尿病预警模型研究》</h1>
+  <p class="lead mt-3">
+    本演示系统基于 <strong>CHARLS 2011</strong> 全国样本，融合人口学、健康行为、体格测量与实验室检查四类信息，
+    构建糖尿病风险预警模型，并展示从数据处理、模型训练到在线预测的完整流程。
+  </p>
+  <div class="alert alert-info mt-3 mb-0">
+    <strong>任务边界：</strong>本模型用于<strong>横断面人群风险筛查</strong>（基于可获得的问卷与体检指标进行风险分层），
+    <strong>不是诊断工具</strong>，不能替代临床确诊。任何阳性提示均应通过空腹血糖 / HbA1c 等临床检查进一步确认。
+  </div>
+  <div class="mt-4">
+    <a class="btn btn-primary btn-lg" href="{{ url_for('predict_form') }}">开始风险预警 →</a>
+    <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('dashboard') }}">查看数据与模型</a>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">多源数据融合</h5>
+      <p class="card-text small text-muted">人口学 + 健康行为 + 体格 + 实验室，覆盖 A/B/C 三套特征组合。</p>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">多模型对比</h5>
+      <p class="card-text small text-muted">逻辑回归、随机森林、梯度提升等模型横向对比，输出 ROC-AUC / PR-AUC / Brier。</p>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">可解释性</h5>
+      <p class="card-text small text-muted">基于 SHAP 的特征贡献分析，展示个体风险的主要驱动因素。</p>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card h-100 shadow-sm"><div class="card-body">
+      <h5 class="card-title">在线演示</h5>
+      <p class="card-text small text-muted">网页表单输入 → 实时风险概率 → 风险分层与解释，本地 SQLite 记录历史。</p>
+    </div></div>
+  </div>
+</div>
+
+{% if metrics_rows %}
+<h4 class="mt-4">模型速览</h4>
+<table class="table table-sm table-striped">
+  <thead><tr><th>特征集</th><th>模型</th><th>ROC-AUC</th><th>PR-AUC</th><th>Brier</th></tr></thead>
+  <tbody>
+  {% for r in metrics_rows %}
+    <tr><td>{{ r.set }}</td><td>{{ r.model }}</td>
+      <td>{{ r.roc_auc|fmt_num(4) }}</td><td>{{ r.pr_auc|fmt_num(4) }}</td>
+      <td>{{ r.brier|fmt_num(4) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+{% endblock %}

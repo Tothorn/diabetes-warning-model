@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}风险预警 · 糖尿病预警演示系统{% endblock %}
+{% block content %}
+<h3>糖尿病风险预警</h3>
+<p class="text-muted">请填写以下信息（分为人口学、健康行为与其他慢病、体格测量、实验室检查四组），提交后系统将输出风险概率与分层。</p>
+
+<form method="post" action="{{ url_for('predict_submit') }}" id="predict-form">
+  {% set ns = namespace(gi=0) %}
+  {% for g in groups %}
+  <div class="card shadow-sm mb-3 group-card" data-key="{{ g.key }}">
+    <div class="card-header bg-light fw-semibold">{{ g.title }}</div>
+    <div class="card-body">
+      <div class="row g-3">
+        {% for f in g.fields %}
+        <div class="col-md-4 col-lg-3">
+          <label class="form-label small mb-1">{{ f.label }}
+            {% if f.hint %}<span class="text-muted">({{ f.hint }})</span>{% endif %}</label>
+          {% if f.type == 'select' %}
+            <select class="form-select form-select-sm" name="{{ f.name }}" data-field="{{ f.name }}">
+              {% for val, txt in f.options %}
+                <option value="{{ val }}" {{ 'selected' if f.value==val }}>{{ txt }}</option>
+              {% endfor %}
+            </select>
+          {% else %}
+            <input type="number" class="form-control form-control-sm" name="{{ f.name }}"
+                   data-field="{{ f.name }}"
+                   min="{{ f.min }}" max="{{ f.max }}" step="{{ f.step }}"
+                   value="{{ f.value if f.value is not none else '' }}"
+                   {{ 'readonly' if f.readonly }}>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="d-flex gap-2 mb-5">
+    <button type="button" class="btn btn-outline-primary" id="load-sample">载入示例</button>
+    <button type="submit" class="btn btn-primary">开始预测</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('predict_form') }}">重置</a>
+  </div>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const SAMPLE = {{ sample|tojson }};
+function computeBMI(){
+  const h = parseFloat(document.querySelector('[data-field="height_cm"]').value);
+  const w = parseFloat(document.querySelector('[data-field="weight_kg"]').value);
+  const bmiEl = document.querySelector('[data-field="bmi"]');
+  if(h>0 && w>0){ bmiEl.value = (w/((h/100)**2)).toFixed(1); }
+}
+document.getElementById('load-sample').addEventListener('click', function(){
+  for(const [k,v] of Object.entries(SAMPLE)){
+    const el = document.querySelector('[data-field="'+k+'"]');
+    if(el){ el.value = v; }
+  }
+  computeBMI();
+});
+document.querySelector('[data-field="height_cm"]').addEventListener('input', computeBMI);
+document.querySelector('[data-field="weight_kg"]').addEventListener('input', computeBMI);
+</script>
+{% endblock %}

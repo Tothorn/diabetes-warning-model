@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}历史记录 · 糖尿病预警演示系统{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+  <h3>历史预测记录（共 {{ total }} 条）</h3>
+  <form method="post" action="{{ url_for('history_clear') }}"
+        onsubmit="return confirm('确定清空全部历史记录吗？');">
+    <button class="btn btn-outline-danger btn-sm" {{ 'disabled' if total==0 }}>清空历史</button>
+  </form>
+</div>
+
+{% if records %}
+<div class="table-responsive">
+<table class="table table-sm table-hover align-middle">
+  <thead><tr>
+    <th>#</th><th>时间</th><th>风险概率</th><th>分层</th><th>模型</th><th>主要因素</th>
+  </tr></thead>
+  <tbody>
+  {% for r in records %}
+    <tr>
+      <td>{{ r.id }}</td>
+      <td class="small">{{ r.created_at }}</td>
+      <td><strong>{{ '%.1f'|format(r.prob*100) }}%</strong></td>
+      <td>
+        <span class="badge {{ 'bg-success' if r.tier=='低风险' else ('bg-warning text-dark' if r.tier=='中风险' else 'bg-danger') }}">{{ r.tier }}</span>
+      </td>
+      <td class="small text-muted">{{ r.model_version }}</td>
+      <td class="small">
+        {% for f in r.factors %}{{ f.label }}（{{ f.direction }}）{% if not loop.last %}、{% endif %}{% endfor %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-secondary">暂无历史记录。前往 <a href="{{ url_for('predict_form') }}">风险预警</a> 生成第一条。</div>
+{% endif %}
+{% endblock %}

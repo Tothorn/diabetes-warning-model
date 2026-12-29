@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}数据与模型 · 糖尿病预警演示系统{% endblock %}
+{% block content %}
+<h3>数据与模型</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h6 class="text-muted">分析样本量</h6>
+      <div class="display-6">{{ sample_flow.final_N if sample_flow else '—' }}</div>
+      {% if balance %}
+      <div class="small text-muted mt-2">阳性 {{ balance.positive }} · 阴性 {{ balance.negative }} · 患病率 {{ balance.prevalence }}%</div>
+      {% endif %}
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h6 class="text-muted">类别分布</h6>
+      {% if balance %}
+      <div class="progress mb-2" style="height:22px">
+        <div class="progress-bar bg-danger" style="width: {{ balance.prevalence }}%">{{ balance.prevalence }}% 阳性</div>
+        <div class="progress-bar bg-success" style="width: {{ 100-balance.prevalence }}%"></div>
+      </div>
+      <div class="small text-muted">正样本 {{ balance.positive }} / 总 {{ balance.n }}</div>
+      {% else %}
+      <div class="text-muted">未找到 analysis_dataset.csv</div>
+      {% endif %}
+    </div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm h-100"><div class="card-body">
+      <h6 class="text-muted">特征域变量数</h6>
+      <ul class="list-unstyled mb-0 small">
+      {% for k, v in domain_counts.items() %}
+        <li>{{ k }}：<strong>{{ v }}</strong></li>
+      {% endfor %}
+      {% if not domain_counts %}<li class="text-muted">—</li>{% endif %}
+      </ul>
+    </div></div>
+  </div>
+</div>
+
+{% if sample_flow %}
+<h5>样本纳入流程</h5>
+<div class="table-responsive mb-4">
+<table class="table table-sm table-bordered">
+  <thead><tr><th>步骤</th><th>样本数</th></tr></thead>
+  <tbody>
+  {% for s in sample_flow.steps %}
+    <tr><td>{{ s.step }}</td><td>{{ s.n }}{% if s.excluded_unknown_or_unmatched is defined %} (剔除 {{ s.excluded_unknown_or_unmatched }}){% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+
+<h5>特征集 × 模型 指标</h5>
+{% if metrics_rows %}
+<div class="table-responsive mb-4">
+<table class="table table-sm table-striped align-middle">
+  <thead><tr>
+    <th>特征集</th><th>模型</th><th>ROC-AUC</th><th>PR-AUC</th><th>Brier</th>
+    <th>阈值</th><th>敏感度</th><th>特异度</th><th>PPV</th><th>F1</th>
+  </tr></thead>
+  <tbody>
+  {% for r in metrics_rows %}
+    <tr><td><span class="badge bg-secondary">{{ r.set }}</span></td><td>{{ r.model }}</td>
+      <td>{{ r.roc_auc|fmt_num(4) }}</td><td>{{ r.pr_auc|fmt_num(4) }}</td>
+      <td>{{ r.brier|fmt_num(4) }}</td><td>{{ r.threshold|fmt_num(3) }}</td>
+      <td>{{ r.sensitivity|fmt_num(3) }}</td><td>{{ r.specificity|fmt_num(3) }}</td>
+      <td>{{ r.ppv|fmt_num(3) }}</td><td>{{ r.f1|fmt_num(3) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<div class="alert alert-warning">尚未生成 metrics.json（等待 src\train.py 完成）。</div>
+{% endif %}
+
+<h5>模型图</h5>
+{% if figures %}
+<div class="row g-3 mb-4">
+  {% for fig in figures %}
+  <div class="col-md-6">
+    <div class="card shadow-sm"><div class="card-body">
+      <div class="small fw-semibold mb-2">{{ fig.caption }}</div>
+      <a href="{{ url_for('static', filename='figures/' + fig.file) }}" target="_blank">
+        <img src="{{ url_for('static', filename='figures/' + fig.file) }}" class="img-fluid rounded" alt="{{ fig.caption }}">
+      </a>
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-warning">尚未生成图形文件（reports\figures\*.png），训练完成后将自动显示。</div>
+{% endif %}
+
+<h5>标签泄漏排除清单</h5>
+{% if leakage %}
+<div class="card shadow-sm mb-4"><div class="card-body">
+  <p class="small text-muted mb-2">以下变量编码参考结局或其组件，已在建模中排除：</p>
+  <div class="d-flex flex-wrap gap-1">
+    {% for v in leakage %}<span class="badge bg-light text-dark border">{{ v }}</span>{% endfor %}
+  </div>
+</div></div>
+{% else %}
+<div class="alert alert-secondary">未找到 leakage_list.json。</div>
+{% endif %}
+
+{% if variables %}
+<h5>变量字典（{{ variables|length }} 个）</h5>
+<div class="table-responsive">
+<table class="table table-sm table-hover">
+  <thead><tr><th>变量</th><th>中文标签</th><th>域</th><th>单位</th><th>类型</th><th>备注</th></tr></thead>
+  <tbody>
+  {% for v in variables %}
+    <tr><td><code>{{ v.var_name }}</code></td><td>{{ v.label_cn }}</td><td>{{ v.domain }}</td>
+      <td>{{ v.unit }}</td><td>{{ v.dtype }}</td><td class="small text-muted">{{ v.note }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+{% endblock %}

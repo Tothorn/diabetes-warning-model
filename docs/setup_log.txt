@@ -1,0 +1,42 @@
+CHARLS 2011 setup log
+generated: 2026-12-27T14:30:32
+root: D:\论文\课程设计
+
+[1] directory structure created
+    data/raw
+    data/processed
+    src
+    models
+    reports/figures
+    reports/tables
+    app/templates
+    app/static
+    docs
+
+[2] data/raw files (copied from source)
+    biomarker_2011.dta  12432990 bytes
+    blood_2011.dta  956524 bytes
+    demographic_2011.dta  3804005 bytes
+    health_2011.dta  12468160 bytes
+
+[3] pandas read_stata checks (convert_categoricals=False)
+    blood_2011.dta: shape=11847x19 | ID col='ID' | id_len=[11] | unique=True
+    biomarker_2011.dta: shape=13974x238 | ID col='ID' | id_len=[11] | unique=True
+    health_2011.dta: shape=17596x591 | ID col='ID' | id_len=[11] | unique=True
+    demographic_2011.dta: shape=17705x118 | ID col='ID' | id_len=[11] | unique=True
+    INTERSECTION health&blood&biomarker&demographic=10131
+
+[4] join coverage: 4-way intersection (health & blood & biomarker & demographic) = 10131
+
+[5] package import status
+    core ok (pandas, sklearn, matplotlib, statsmodels)
+    pandas      OK
+    sklearn     OK
+    matplotlib  OK
+    statsmodels OK
+    flask       OK
+    catboost    MISSING
+    shap        MISSING
+    joblib      OK
+    sqlalchemy  OK
+

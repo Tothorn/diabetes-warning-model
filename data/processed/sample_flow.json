@@ -1,0 +1,58 @@
+{
+  "steps": [
+    {
+      "step": "start_demographic_raw",
+      "n": 17705
+    },
+    {
+      "step": "start_health_raw",
+      "n": 17596
+    },
+    {
+      "step": "start_biomarker_raw",
+      "n": 13974
+    },
+    {
+      "step": "start_blood_raw",
+      "n": 11847
+    },
+    {
+      "step": "merge_demographic_health_biomarker_blood_features",
+      "n": 17705
+    },
+    {
+      "step": "intersection_4way_ids",
+      "n": 10131
+    },
+    {
+      "step": "base_health_intersect_blood_on_ID",
+      "n": 11808
+    },
+    {
+      "step": "label_total_positive",
+      "n": 1783
+    },
+    {
+      "step": "label_total_negative",
+      "n": 9429
+    },
+    {
+      "step": "label_unknown_excluded",
+      "n": 596
+    },
+    {
+      "step": "after_label_exclusion_final",
+      "n": 11212
+    }
+  ],
+  "final_N": 11212,
+  "final_positive": 1783,
+  "final_negative": 9429,
+  "label_component_counts": {
+    "self_report_da007_3": 680,
+    "treatment_da014": 478,
+    "hba1c_ge_6_5": 560,
+    "fasting_glucose_ge_126": 1334
+  },
+  "sanity_note": "HbA1c>=6.5 expected ~561 and fasting glucose>=126 expected ~1.5k on the blood file"
+}

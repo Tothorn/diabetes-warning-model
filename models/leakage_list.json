@@ -1,0 +1,19 @@
+{
+  "excluded_from_features": [
+    "newhba1c",
+    "newglu",
+    "qc1_va003",
+    "da007_3_",
+    "da009_1_3_",
+    "da009_2_3_",
+    "da009_3_",
+    "da014s1",
+    "da014s2",
+    "da014s3",
+    "da014s4"
+  ],
+  "banned_substrings": [
+    "da014"
+  ],
+  "note": "These columns encode the reference outcome or its components and must never appear as model features."
+}

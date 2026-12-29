@@ -1,0 +1,43 @@
+﻿var_name,label_cn,domain,unit,dtype,missing_n,missing_pct
+age,年龄 (2011 - 出生年),demographic,year,continuous,48,0.43
+gender,"性别 (1=男,2=女)",demographic,code,categorical,8,0.07
+edu,最高受教育程度,demographic,code,categorical,9,0.08
+marital,婚姻状况,demographic,code,categorical,0,0.0
+hukou,户口类型,demographic,code,categorical,4,0.04
+birthplace_type,出生地类型,demographic,code,categorical,9972,88.94
+htn,"高血压 (1=是,0=否)",health,flag,categorical,50,0.45
+dyslipidemia,血脂异常,health,flag,categorical,177,1.58
+cancer,癌症/恶性肿瘤,health,flag,categorical,35,0.31
+lung,慢性肺部疾病,health,flag,categorical,36,0.32
+liver,肝脏疾病,health,flag,categorical,62,0.55
+heart,心脏疾病,health,flag,categorical,48,0.43
+stroke,中风,health,flag,categorical,27,0.24
+kidney,肾脏疾病,health,flag,categorical,60,0.54
+digestive,胃/消化系统疾病,health,flag,categorical,24,0.21
+psych,情绪/精神/神经问题,health,flag,categorical,43,0.38
+memory,记忆相关疾病,health,flag,categorical,33,0.29
+arthritis,关节炎/风湿病,health,flag,categorical,28,0.25
+asthma,哮喘,health,flag,categorical,43,0.38
+smoke_status,"吸烟状态 (0=从不,1=曾吸,2=现在吸)",health,code,categorical,231,2.06
+drink_status,"饮酒状态 (0=从不,1=偶尔,2=经常)",health,code,categorical,10,0.09
+sleep_hours,夜间平均睡眠小时数,health,hour,continuous,568,5.07
+sbp_mean,平均收缩压,physical,mmHg,continuous,1663,14.83
+dbp_mean,平均舒张压,physical,mmHg,continuous,1662,14.82
+height_cm,身高,physical,cm,continuous,1713,15.28
+weight_kg,体重,physical,kg,continuous,1671,14.9
+bmi,体质指数,physical,kg/m2,continuous,1751,15.62
+waist_cm,腰围,physical,cm,continuous,1801,16.06
+newcho,总胆固醇,lab,mg/dl,continuous,13,0.12
+newhdl,高密度脂蛋白胆固醇,lab,mg/dl,continuous,13,0.12
+newldl,低密度脂蛋白胆固醇,lab,mg/dl,continuous,35,0.31
+newtg,甘油三酯,lab,mg/dl,continuous,21,0.19
+newua,尿酸,lab,mg/dl,continuous,10,0.09
+newcrea,肌酐,lab,mg/dl,continuous,17,0.15
+newcrp,C反应蛋白,lab,mg/l,continuous,26,0.23
+newbun,血尿素氮,lab,mg/dl,continuous,13,0.12
+cystatinc,胱抑素C,lab,mg/l,continuous,2683,23.93
+wbc,白细胞计数,lab,10^3/uL,continuous,134,1.2
+hgb,血红蛋白,lab,g/dl,continuous,238,2.12
+hematocrit,红细胞压积,lab,%,continuous,33,0.29
+mcv,平均红细胞体积,lab,fL,continuous,140,1.25
+platelets,血小板计数,lab,10^3/uL,continuous,138,1.23
